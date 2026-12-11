@@ -2,6 +2,14 @@
 
 A complete MERN (MongoDB, Express.js, React + Vite, Node.js) web application for organising blood donation camps, booking donor slots with QR passes, and running a live organiser/volunteer check-in desk with real-time Server-Sent Events (SSE).
 
+## Live Cloud Deployment
+- **Live Frontend (Vercel):** https://blood-donation-camp-three.vercel.app
+- **Live Backend API (Render):** https://blood-donation-camp-2f8z.onrender.com (`GET /api/health`)
+- **Database:** MongoDB Atlas (Free M0 Replica Set)
+- **Cloud Setup Guide:** See [DEPLOYMENT.md](./DEPLOYMENT.md)
+
+> **Note on Render Free Tier:** The backend spins down after 15 minutes of inactivity; the first request after idle may take ~30–50 seconds to wake up.
+
 ## Tech Stack
 - **Database:** MongoDB (Replica Set for multi-document ACID transactions) + Mongoose
 - **Backend:** Express.js (JavaScript), JWT in `HttpOnly` cookies, `bcryptjs`, `pdfkit` (attendance certificates), native Server-Sent Events (SSE)
