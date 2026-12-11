@@ -154,39 +154,43 @@ export default function AuthPage() {
           </button>
         </form>
 
-        <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '1.25rem 0' }} />
+        { (import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_LOGIN === 'true') && (
+          <>
+            <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '1.25rem 0' }} />
 
-        <div>
-          <div className="small muted" style={{ marginBottom: '0.5rem', fontWeight: 600 }}>
-            Quick Demo Accounts (Seeded)
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              disabled={busy}
-              onClick={() => demoLogin('organiser@bloodcamp.in')}
-            >
-              Demo Organiser (Dr. Kavita Rao)
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              disabled={busy}
-              onClick={() => demoLogin('volunteer@bloodcamp.in')}
-            >
-              Demo Volunteer (Ananya Hegde)
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              disabled={busy}
-              onClick={() => demoLogin('aarav@donor.in')}
-            >
-              Demo Donor (Aarav Sharma · Ref BDC-DEMO01)
-            </button>
-          </div>
-        </div>
+            <div>
+              <div className="small muted" style={{ marginBottom: '0.5rem', fontWeight: 600 }}>
+                Quick Demo Accounts (Seeded)
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={busy}
+                  onClick={() => demoLogin('organiser@bloodcamp.in')}
+                >
+                  Demo Organiser (Dr. Kavita Rao)
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={busy}
+                  onClick={() => demoLogin('volunteer@bloodcamp.in')}
+                >
+                  Demo Volunteer (Ananya Hegde)
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  disabled={busy}
+                  onClick={() => demoLogin('aarav@donor.in')}
+                >
+                  Demo Donor (Aarav Sharma · Ref BDC-DEMO01)
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

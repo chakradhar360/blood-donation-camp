@@ -1,9 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { apiRequest, formatISTDate, formatQueueNum } from '../api.js';
+import { API_BASE, apiRequest, formatISTDate, formatQueueNum } from '../api.js';
 import QrCodeBox from '../components/QrCodeBox.jsx';
-
-const API_BASE = import.meta.env.VITE_API_URL || '';
 
 export default function PassPage() {
   const { id } = useParams();
@@ -41,6 +39,10 @@ export default function PassPage() {
     const es = new EventSource(`${API_BASE}/api/camps/${booking.camp._id}/queue-stream`, {
       withCredentials: true,
     });
+
+    es.onopen = () => {
+      loadBooking();
+    };
 
     es.addEventListener('queue_update', (evt) => {
       try {

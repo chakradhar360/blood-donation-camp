@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { apiRequest, formatISTDate, formatQueueNum } from '../api.js';
+import { API_BASE, apiRequest, formatISTDate, formatQueueNum } from '../api.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import QrScanner from '../components/QrScanner.jsx';
-
-const API_BASE = import.meta.env.VITE_API_URL || '';
 
 export default function LiveDeskPage() {
   const { campId } = useParams();

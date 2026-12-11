@@ -5,7 +5,25 @@ import { Camp } from '../models/Camp.js';
 export const COOKIE_NAME = 'bdc_token';
 
 export function getJwtSecret() {
-  return process.env.JWT_SECRET || 'dev-blood-camp-secret-change-me';
+  if (process.env.JWT_SECRET) return process.env.JWT_SECRET;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET environment variable is required in production');
+  }
+  return 'dev-blood-camp-secret-change-me';
+}
+
+function getCookieOptions() {
+  const isProd = process.env.NODE_ENV === 'production';
+  // Cross-site (Vercel -> Render) requires SameSite=None + Secure=true over HTTPS.
+  // If using Vercel same-origin /api rewrites, set COOKIE_SAMESITE=lax.
+  const sameSite = process.env.COOKIE_SAMESITE || (isProd ? 'none' : 'lax');
+  const secure = sameSite === 'none' ? true : isProd;
+  return {
+    httpOnly: true,
+    sameSite,
+    secure,
+    path: '/',
+  };
 }
 
 export function setAuthCookie(res, user) {
@@ -15,21 +33,13 @@ export function setAuthCookie(res, user) {
     { expiresIn: '7d' }
   );
   res.cookie(COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    ...getCookieOptions(),
     maxAge: 7 * 24 * 60 * 60 * 1000,
-    path: '/',
   });
 }
 
 export function clearAuthCookie(res) {
-  res.clearCookie(COOKIE_NAME, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
-  });
+  res.clearCookie(COOKIE_NAME, getCookieOptions());
 }
 
 export async function optionalAuth(req, _res, next) {

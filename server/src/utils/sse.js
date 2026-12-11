@@ -42,13 +42,17 @@ export function registerDeskClient(campId, res) {
       res.write(': ping\n\n');
     } catch {
       clearInterval(heartbeat);
+      removeClient(deskClients, campId, res);
     }
   }, 25000);
 
-  res.on('close', () => {
+  const cleanup = () => {
     clearInterval(heartbeat);
     removeClient(deskClients, campId, res);
-  });
+  };
+
+  res.on('close', cleanup);
+  res.on('error', cleanup);
 }
 
 export function registerDonorClient(campId, res) {
@@ -58,13 +62,17 @@ export function registerDonorClient(campId, res) {
       res.write(': ping\n\n');
     } catch {
       clearInterval(heartbeat);
+      removeClient(donorClients, campId, res);
     }
   }, 25000);
 
-  res.on('close', () => {
+  const cleanup = () => {
     clearInterval(heartbeat);
     removeClient(donorClients, campId, res);
-  });
+  };
+
+  res.on('close', cleanup);
+  res.on('error', cleanup);
 }
 
 export function broadcastToDesk(campId, event, payload) {
