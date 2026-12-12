@@ -95,6 +95,33 @@ export default function PassPage() {
     }
   }
 
+  async function handleDownloadCertificate() {
+    setBusy(true);
+    setFeedback({ type: '', text: '' });
+    try {
+      const res = await fetch(`${API_BASE}/api/bookings/${booking._id}/certificate`, {
+        credentials: 'include',
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || `Download failed (${res.status})`);
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `certificate-${booking.bookingRef}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setFeedback({ type: 'error', text: err.message });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (loading) {
     return (
       <div className="container-narrow">
@@ -201,14 +228,14 @@ export default function PassPage() {
             <div className="alert alert-success" style={{ textAlign: 'center' }}>
               <strong>Visit Completed!</strong> Thank you for attending.
               <div style={{ marginTop: '0.75rem' }}>
-                <a
-                  href={`${API_BASE}/api/bookings/${booking._id}/certificate`}
+                <button
+                  type="button"
                   className="btn btn-primary btn-sm"
-                  target="_blank"
-                  rel="noreferrer"
+                  disabled={busy}
+                  onClick={handleDownloadCertificate}
                 >
-                  Download Attendance Certificate (PDF)
-                </a>
+                  {busy ? 'Downloading...' : 'Download Attendance Certificate (PDF)'}
+                </button>
               </div>
             </div>
           )}
